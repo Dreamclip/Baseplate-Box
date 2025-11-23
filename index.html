@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Baseplate Box</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #0a1429;
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        /* Главный экран с вашим фоном */
+        .hero {
+            height: 100vh;
+            background: 
+                linear-gradient(rgba(10, 20, 40, 0.8), rgba(10, 20, 40, 0.9)),
+                url('Back.png') no-repeat center center/cover;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 900px;
+            padding: 0 20px;
+            animation: fadeInUp 1.5s ease-out;
+        }
+
+        .game-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .game-icon {
+            width: 120px;
+            height: 120px;
+            border-radius: 15px;
+            border: 3px solid #2a5a8c;
+            box-shadow: 0 0 25px rgba(42, 90, 140, 0.6);
+            animation: pulse 2s infinite alternate;
+            background-color: #1a2d4a;
+        }
+
+        .game-title {
+            font-size: 3.5rem;
+            margin-bottom: 10px;
+            color: #4fc3f7;
+            text-shadow: 0 0 15px rgba(79, 195, 247, 0.5);
+            animation: glow 3s infinite alternate;
+        }
+
+        .game-description {
+            font-size: 1.4rem;
+            line-height: 1.7;
+            margin-bottom: 30px;
+            color: #e0f7fa;
+            background: rgba(26, 45, 74, 0.6);
+            padding: 25px;
+            border-radius: 15px;
+            border-left: 4px solid #2a5a8c;
+        }
+
+        .features {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .feature {
+            background: rgba(42, 90, 140, 0.3);
+            padding: 12px 25px;
+            border-radius: 8px;
+            border: 1px solid rgba(79, 195, 247, 0.4);
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            color: #bbdefb;
+        }
+
+        .feature:hover {
+            transform: translateY(-3px);
+            background: rgba(42, 90, 140, 0.5);
+            box-shadow: 0 5px 15px rgba(79, 195, 247, 0.3);
+        }
+
+        /* Секция загрузки */
+        .download-section {
+            background-color: #000;
+            padding: 70px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            border-top: 3px solid #2a5a8c;
+        }
+
+        .download-container {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .download-btn {
+            background: linear-gradient(45deg, #1565c0, #42a5f5);
+            color: white;
+            border: none;
+            padding: 20px 45px;
+            font-size: 1.4rem;
+            border-radius: 8px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 20px rgba(21, 101, 192, 0.5);
+            text-decoration: none;
+            font-weight: bold;
+            animation: pulse 2s infinite;
+            border: 2px solid #90caf9;
+        }
+
+        .download-btn:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 10px 30px rgba(21, 101, 192, 0.7);
+            background: linear-gradient(45deg, #0d47a1, #1e88e5);
+        }
+
+        .download-btn i {
+            font-size: 1.6rem;
+        }
+
+        .coming-soon {
+            font-size: 1.3rem;
+            color: #4fc3f7;
+            margin-top: 15px;
+            font-weight: bold;
+            text-shadow: 0 0 10px rgba(79, 195, 247, 0.5);
+        }
+
+        /* Футер */
+        .footer {
+            background-color: #fff;
+            color: #0a1429;
+            padding: 25px 20px;
+            text-align: center;
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
+
+        /* Анимации */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+                box-shadow: 0 0 20px rgba(42, 90, 140, 0.5);
+            }
+            100% {
+                transform: scale(1.03);
+                box-shadow: 0 0 30px rgba(42, 90, 140, 0.8);
+            }
+        }
+
+        @keyframes glow {
+            0% {
+                text-shadow: 0 0 10px rgba(79, 195, 247, 0.5);
+            }
+            100% {
+                text-shadow: 0 0 20px rgba(79, 195, 247, 0.8), 0 0 30px rgba(79, 195, 247, 0.6);
+            }
+        }
+
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            .game-title {
+                font-size: 2.5rem;
+            }
+            
+            .game-description {
+                font-size: 1.2rem;
+                padding: 20px;
+            }
+            
+            .download-btn {
+                padding: 16px 35px;
+                font-size: 1.2rem;
+            }
+            
+            .game-container {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .game-icon {
+                width: 100px;
+                height: 100px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Главный экран с вашим фоном -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="game-container">
+                <h1 class="game-title">Baseplate Box</h1>
+            </div>
+            <p class="game-description">
+                Игра смешанная с Garry's Mod и весельем, здесь вы можете делать все что хотите: Строить, ломать, взрывать, спавнить и многое другое, для полного контроля над игрой есть консоль. Игра абсолютно бесплатная и скоро будет добавлен мультиплеер, чтобы скачать нажмите по кнопке снизу
+            </p>
+            <div class="features">
+                <div class="feature">Строить</div>
+                <div class="feature">Ломать</div>
+                <div class="feature">Взрывать</div>
+                <div class="feature">Спавнить</div>
+                <div class="feature">Консоль</div>
+                <div class="feature">Мультиплеер</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Секция загрузки -->
+    <section class="download-section">
+        <div class="download-container">
+            <a href="https://drive.google.com/drive/folders/1b00VsUE0MwiM5CkdtvUaXXaI3wURlMdg?usp=drive_link" class="download-btn" target="_blank">
+                <i class="fas fa-download"></i> Скачать игру
+            </a>
+        </div>
+        <p class="coming-soon">Скоро будет добавлен мультиплеер!</p>
+    </section>
+
+    <!-- Футер -->
+    <footer class="footer">
+        <p>2025 Lordmeww Games. Все права защищены.</p>
+    </footer>
+
+    <script>
+        // Анимация для элементов при прокрутке
+        document.addEventListener('DOMContentLoaded', function() {
+            const features = document.querySelectorAll('.feature');
+            
+            features.forEach((feature, index) => {
+                feature.style.animationDelay = `${index * 0.15}s`;
+            });
+            
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+            
+            const observer = new IntersectionObserver(function(entries) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, observerOptions);
+            
+            const animatedElements = document.querySelectorAll('.feature, .download-btn, .coming-soon');
+            animatedElements.forEach(el => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(20px)';
+                el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                observer.observe(el);
+            });
+        });
+    </script>
+</body>
+</html>
